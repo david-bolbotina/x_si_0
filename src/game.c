@@ -37,13 +37,20 @@ char check_winner(char board[BOARD_SIZE][BOARD_SIZE]){
         }
     }
     //coloane
+    int cnt = 0;
     for(int i = 0; i < BOARD_SIZE; i++){
         if(board[0][i] != ' '){
             for(int j = 0; j < BOARD_SIZE-1; j++){
                     if(board[j][i] != board[j+1][i]){
+                        cnt = 0;
                         break;
                     }
-                    return board[0][i];
+                    else
+                    {
+                        cnt++;
+                    }
+                    if(cnt == 2)
+                        return board[0][i];
                 }
             }
     }
