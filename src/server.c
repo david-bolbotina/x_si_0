@@ -18,6 +18,12 @@ int main(){
     else{
         printf("Socket created successfully\n");
     }
+    int opt = 1;
+    if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+        perror("setsockopt failed");
+        close(server_fd);
+        exit(EXIT_FAILURE);
+    }
 
     struct sockaddr_in address;
     address.sin_family = AF_INET;
